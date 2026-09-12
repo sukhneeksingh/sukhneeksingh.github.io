@@ -1,0 +1,526 @@
+<title>Sukhneek Singh</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --ink: #12203D;
+    --ink-2: #58637A;
+    --ink-3: #8892A6;
+    --paper: #F5F6F8;
+    --surface: #FFFFFF;
+    --accent: #C7811F;
+    --accent-ink: #FFFFFF;
+    --line: #E1E5EB;
+    --line-strong: #C9D0DA;
+    --shadow: 220 30% 20%;
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #E9ECF4;
+      --ink-2: #A4AEC4;
+      --ink-3: #6E7890;
+      --paper: #0B1220;
+      --surface: #121B2E;
+      --accent: #E7A63C;
+      --accent-ink: #12203D;
+      --line: #23304A;
+      --line-strong: #2E3D5C;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #E9ECF4;
+    --ink-2: #A4AEC4;
+    --ink-3: #6E7890;
+    --paper: #0B1220;
+    --surface: #121B2E;
+    --accent: #E7A63C;
+    --accent-ink: #12203D;
+    --line: #23304A;
+    --line-strong: #2E3D5C;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    padding-inline: clamp(18px, 5vw, 64px);
+  }
+
+  a { color: inherit; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding-block: 14px;
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .nav-name { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.01em; text-decoration: none; }
+  .nav-links { display: flex; gap: clamp(14px, 2vw, 28px); list-style: none; margin: 0; padding: 0; }
+  .nav-links a {
+    text-decoration: none; color: var(--ink-2); font-size: 0.86rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    border-bottom: 1px solid transparent; padding-bottom: 3px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--ink); border-color: var(--accent); }
+  .nav-links a.active { color: var(--ink); border-color: var(--accent); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-block: clamp(48px, 8vw, 84px) clamp(36px, 6vw, 56px); position: relative; }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+    background-position: -6px -6px;
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 92%);
+    mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 92%);
+  }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 14px;
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 600; font-size: clamp(2.6rem, 6vw, 4.2rem);
+    line-height: 1.02; letter-spacing: -0.01em; margin: 0 0 18px; text-wrap: balance;
+    max-width: 14ch;
+  }
+  .hero-lede {
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--ink-2); max-width: 56ch; margin: 0 0 30px;
+    text-wrap: balance;
+  }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 44px; }
+  .btn {
+    font-family: var(--font-body); font-weight: 600; font-size: 0.92rem; text-decoration: none;
+    padding: 11px 20px; border-radius: 3px; border: 1px solid var(--line-strong);
+    display: inline-flex; align-items: center; gap: 8px; transition: all 0.15s ease;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-ghost { color: var(--ink); background: transparent; }
+  .btn-ghost:hover { border-color: var(--ink); }
+  button.btn { font: inherit; appearance: none; -webkit-appearance: none; cursor: pointer; }
+  button.btn.is-copied { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
+  }
+  .kpi {
+    background: var(--surface); padding: 18px 16px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .kpi-value {
+    font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 600;
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem); color: var(--ink);
+  }
+  .kpi-label {
+    font-size: 0.76rem; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  @media (max-width: 620px) {
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding-block: clamp(40px, 6vw, 64px); border-top: 1px solid var(--line); }
+  .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; }
+  .section-num { font-family: var(--font-mono); color: var(--ink-3); font-size: 0.85rem; }
+  h2 {
+    font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+    margin: 0; letter-spacing: -0.005em;
+  }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ---------- About ---------- */
+  .about-text { max-width: 68ch; font-size: 1.05rem; color: var(--ink-2); }
+  .about-text strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Experience ---------- */
+  .xp-role { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 4px; }
+  .xp-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
+  .xp-date { font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-2); white-space: nowrap; }
+  .xp-org { color: var(--accent); font-weight: 500; font-size: 0.95rem; margin-bottom: 18px; }
+  .xp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; max-width: 68ch; }
+  .xp-list li { position: relative; padding-left: 22px; color: var(--ink-2); }
+  .xp-list li::before {
+    content: ''; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px;
+    border: 2px solid var(--accent); border-radius: 1px; transform: rotate(45deg);
+  }
+
+  /* ---------- Projects ---------- */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px;
+  }
+  @media (max-width: 720px) { .projects-grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+    display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: 0 14px 28px -18px hsl(var(--shadow) / 0.4); }
+  .card-media { aspect-ratio: 16/10; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--paper); padding: 10px; }
+  .card-media img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 2px; }
+  .card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card-title { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; margin: 0; }
+  .card-tools { font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent); letter-spacing: 0.02em; }
+  .card-desc { color: var(--ink-2); font-size: 0.92rem; flex: 1; }
+  .card-link {
+    font-size: 0.82rem; font-weight: 600; text-decoration: none; color: var(--ink);
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; width: fit-content;
+    border-bottom: 1px solid var(--line-strong); padding-bottom: 2px;
+  }
+  .card-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  .card-stat {
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px;
+    padding: 26px 22px; border-bottom: 1px solid var(--line); flex: none;
+  }
+  .card-stat .big { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 600; font-size: 2.4rem; color: var(--accent); line-height: 1; }
+  .card-stat .cap { font-size: 0.78rem; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ---------- Skills ---------- */
+  .skill-groups { display: flex; flex-direction: column; gap: 18px; }
+  .skill-group { display: grid; grid-template-columns: 190px 1fr; gap: 16px; align-items: baseline; }
+  @media (max-width: 620px) { .skill-group { grid-template-columns: 1fr; gap: 6px; } }
+  .skill-group-name { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); font-weight: 600; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-family: var(--font-mono); font-size: 0.8rem; padding: 5px 11px; border: 1px solid var(--line-strong);
+    border-radius: 999px; color: var(--ink-2); background: var(--surface);
+  }
+
+  /* ---------- Certifications ---------- */
+  .cert-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .cert-item {
+    display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .cert-item:last-child { border-bottom: none; }
+  .cert-name { font-weight: 500; }
+  .cert-org { color: var(--ink-2); font-size: 0.9rem; }
+  .cert-date { font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-3); white-space: nowrap; }
+
+  /* ---------- Education ---------- */
+  .edu-item { display: flex; justify-content: space-between; gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .edu-item:last-child { border-bottom: none; }
+  .edu-degree { font-weight: 600; }
+  .edu-school { color: var(--ink-2); font-size: 0.92rem; }
+  .edu-date { font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-3); white-space: nowrap; }
+
+  /* ---------- Footer ---------- */
+  footer { padding-block: 40px 56px; }
+  .foot-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 22px; }
+  .foot-name { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; }
+  .foot-loc { color: var(--ink-2); font-size: 0.9rem; margin-top: 4px; }
+  .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .foot-links a, .foot-links button { text-decoration: none; font-weight: 600; font-size: 0.92rem; border: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
+  .foot-links a:hover, .foot-links button:hover { border-color: var(--accent); color: var(--accent); }
+  .foot-links button { font: inherit; background: none; color: var(--ink); cursor: pointer; padding-left: 0; padding-right: 0; }
+  .foot-links button.is-copied { color: var(--accent); border-color: var(--accent); }
+  .foot-note {
+    font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-3); padding-top: 18px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+</style>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="nav-name" href="#top">Sukhneek Singh</a>
+    <ul class="nav-links">
+      <li><a href="#about" data-nav>About</a></li>
+      <li><a href="#education" data-nav>Education</a></li>
+      <li><a href="#experience" data-nav>Experience</a></li>
+      <li><a href="#projects" data-nav>Projects</a></li>
+      <li><a href="#skills" data-nav>Skills</a></li>
+      <li><a href="#certifications" data-nav>Certifications</a></li>
+      <li><a href="#contact" data-nav>Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+  <header class="hero">
+    <p class="eyebrow">Data &amp; Business Analyst</p>
+    <h1>Sukhneek&nbsp;Singh</h1>
+    <p class="hero-lede">Data Analyst turned Business Analytics &amp; AI graduate student, building dashboards and analysis that hold up under real business questions &mdash; not just pretty charts.</p>
+    <div class="hero-cta">
+      <button type="button" class="btn btn-primary" id="emailBtnHero" data-email="sukhnitsingh98@gmail.com" data-default="Email me" data-copied="Email copied &#10003;">Email me</button>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/sukhneek-singh/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/sukhneeksingh" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><span class="kpi-value" data-count="2" data-suffix="">0</span><span class="kpi-label">Years, Data Analyst</span></div>
+      <div class="kpi"><span class="kpi-value" data-count="3.9" data-decimals="1">0.0</span><span class="kpi-label">GPA / 4.0</span></div>
+      <div class="kpi"><span class="kpi-value" data-count="5" data-suffix="">0</span><span class="kpi-label">Analytics Projects</span></div>
+      <div class="kpi"><span class="kpi-value" data-count="6" data-suffix="">0</span><span class="kpi-label">Certifications</span></div>
+    </div>
+  </header>
+
+  <section id="about" class="reveal">
+    <div class="section-head"><span class="section-num">01</span><h2>About</h2></div>
+    <p class="about-text">I'm <strong>Sukhneek Singh</strong>, a Business Analytics and AI graduate student at Ontario Tech University with two years of hands-on experience as a <strong>Data Analyst</strong>. My work sits at the intersection of clean data and clear decisions &mdash; from validating messy sales datasets to building Power BI dashboards a five-person team relied on every week. I bring that same rigor to independent projects, applying Python, SQL, Power BI, and Excel to real datasets across healthcare, transit, and retail. I'm drawn to problems where data can genuinely change a decision, not just decorate a slide &mdash; and I like building things that make that connection obvious.</p>
+  </section>
+
+  <section id="education" class="reveal">
+    <div class="section-head"><span class="section-num">02</span><h2>Education</h2></div>
+    <div class="edu-item">
+      <span><span class="edu-degree">Master of Business Analytics and Artificial Intelligence</span><br><span class="edu-school">Ontario Tech University, Oshawa, ON &middot; GPA 3.9/4.0</span></span>
+      <span class="edu-date">Jan 2026 &ndash; Apr 2027 (Expected)</span>
+    </div>
+    <div class="edu-item">
+      <span><span class="edu-degree">Bachelor of Technology, Computer Science and Engineering</span><br><span class="edu-school">DAV University, Jalandhar, Punjab, India</span></span>
+      <span class="edu-date">2021 &ndash; 2025</span>
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="section-head"><span class="section-num">03</span><h2>Experience</h2></div>
+    <div class="xp-role">
+      <span class="xp-title">Data Analyst</span>
+      <span class="xp-date">Nov 2023 &ndash; Nov 2025</span>
+    </div>
+    <p class="xp-org">Oopsinfo Solutions Ltd. &middot; Chandigarh, India</p>
+    <ul class="xp-list">
+      <li>Cleaned and validated large sales datasets &mdash; resolving duplicates, missing values, and inconsistencies &mdash; to ensure data accuracy for downstream reporting.</li>
+      <li>Built and maintained Power BI dashboards tracking sales trends, top-performing products, and regional performance, used weekly by a 5-member team.</li>
+      <li>Automated recurring data cleaning and reporting workflows using Python, reducing manual effort in weekly deliverables.</li>
+      <li>Conducted ad-hoc analysis in Excel (pivot tables, summary reports) that informed management decisions on sales and regional strategy.</li>
+    </ul>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="section-head"><span class="section-num">04</span><h2>Projects</h2></div>
+    <div class="projects-grid">
+
+      <article class="card">
+        <div class="card-media"><img src="images/hospital_overview.png" alt="Power BI overview page of the Hospital Operations Dashboard, showing bed status, stock levels, and appointment KPIs"></div>
+        <div class="card-body">
+          <h3 class="card-title">Hospital Operations Dashboard</h3>
+          <p class="card-tools">Power BI &middot; Power Query &middot; DAX</p>
+          <p class="card-desc">A 6-page interactive dashboard on a star-schema model (6 fact, 9 dimension tables) analyzing patients, doctors, and finance, with custom DAX measures and an interactive commission calculator.</p>
+          <a class="card-link" href="https://github.com/sukhneeksingh/Hospital-Dashboard" target="_blank" rel="noopener">View repository &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media"><img src="images/ttc_top_routes.png" alt="Bar chart of the top 10 TTC bus routes by number of delays in 2025"></div>
+        <div class="card-body">
+          <h3 class="card-title">TTC Bus Delay Analysis</h3>
+          <p class="card-tools">Python &middot; Pandas &middot; Matplotlib &middot; Seaborn</p>
+          <p class="card-desc">Analyzed 69,000+ real TTC bus delay records to uncover service patterns &mdash; Route 52 Lawrence West logged 1,377 incidents, with 2&ndash;4&nbsp;AM delays averaging 23.7 minutes.</p>
+          <a class="card-link" href="https://github.com/sukhneeksingh/ttc-delay-analysis" target="_blank" rel="noopener">View repository &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media"><img src="images/er_dashboard.png" alt="Excel Hospital Emergency Room Dashboard showing patient count, average wait time, and satisfaction score"></div>
+        <div class="card-body">
+          <h3 class="card-title">Hospital Emergency Room Dashboard</h3>
+          <p class="card-tools">Excel &middot; Power Query &middot; Power Pivot &middot; DAX</p>
+          <p class="card-desc">End-to-end ER performance dashboard across 506 patient records &mdash; a 35.58-minute average wait time and 61% delay rate, surfaced across five interactive KPI views.</p>
+          <a class="card-link" href="https://github.com/sukhneeksingh/Hospital-Emergency-Room-Dashboard" target="_blank" rel="noopener">View repository &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-stat"><span class="big">10,000+</span><span class="cap">Retail transactions analyzed</span></div>
+        <div class="card-body">
+          <h3 class="card-title">Superstore Retail Analytics</h3>
+          <p class="card-tools">Excel &middot; PivotTables &middot; FORECAST.ETS</p>
+          <p class="card-desc">Built a 12-month sales and profit forecast and modeled the impact of a 10% discount increase, identifying the exact threshold where average profit turns negative.</p>
+          <a class="card-link" href="https://github.com/sukhneeksingh/superstore-retail-analytics" target="_blank" rel="noopener">View repository &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media"><img src="images/finance_dashboard.png" alt="Financial Intelligence Dashboard in Power BI showing total sales, profit, profit margin, sales by country map, and financial waterfall from gross sales to profit"></div>
+        <div class="card-body">
+          <h3 class="card-title">Finance Dashboard</h3>
+          <p class="card-tools">Power BI &middot; Star Schema &middot; DAX</p>
+          <p class="card-desc">Executive Power BI dashboard giving a 360&deg; view of sales, profitability, and performance across regions, segments, and products &mdash; $118.73M in total sales at a 14.23% profit margin, with France as the top market and Paseo the top product.</p>
+          <a class="card-link" href="https://github.com/sukhneeksingh/Financial-Intelligence-Dashboard" target="_blank" rel="noopener">View repository &rarr;</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="section-head"><span class="section-num">05</span><h2>Skills</h2></div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <span class="skill-group-name">Languages &amp; Querying</span>
+        <div class="chip-row"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">MySQL</span><span class="chip">VBA</span></div>
+      </div>
+      <div class="skill-group">
+        <span class="skill-group-name">BI &amp; Visualization</span>
+        <div class="chip-row"><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Advanced Excel</span><span class="chip">DAX</span></div>
+      </div>
+      <div class="skill-group">
+        <span class="skill-group-name">Data Analysis</span>
+        <div class="chip-row"><span class="chip">Data Cleaning</span><span class="chip">EDA</span><span class="chip">Statistical Analysis</span><span class="chip">A/B Testing</span><span class="chip">Data Validation</span><span class="chip">Data Modeling</span></div>
+      </div>
+      <div class="skill-group">
+        <span class="skill-group-name">Python Libraries</span>
+        <div class="chip-row"><span class="chip">Jupyter</span><span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications" class="reveal">
+    <div class="section-head"><span class="section-num">06</span><h2>Certifications</h2></div>
+    <ul class="cert-list">
+      <li class="cert-item"><span><span class="cert-name">Google Advanced Data Analytics Professional Certificate</span><br><span class="cert-org">Coursera</span></span><span class="cert-date">2026</span></li>
+      <li class="cert-item"><span><span class="cert-name">BCG &mdash; Data Science Job Simulation</span><br><span class="cert-org">Forage</span></span><span class="cert-date">2026</span></li>
+      <li class="cert-item"><span><span class="cert-name">Deloitte Australia &mdash; Data Analytics Job Simulation</span><br><span class="cert-org">Forage</span></span><span class="cert-date">2026</span></li>
+      <li class="cert-item"><span><span class="cert-name">The Complete Data Analyst Bootcamp: Beginner to Advanced</span><br><span class="cert-org">Udemy</span></span><span class="cert-date">2026</span></li>
+      <li class="cert-item"><span><span class="cert-name">Data Analytics</span><br><span class="cert-org">Infosys</span></span><span class="cert-date">2024</span></li>
+      <li class="cert-item"><span><span class="cert-name">Python Programming and Machine Learning</span><br><span class="cert-org">NetMax Technologies Pvt. Ltd.</span></span><span class="cert-date">2023</span></li>
+    </ul>
+  </section>
+
+  <footer id="contact" class="reveal">
+    <div class="foot-top">
+      <div>
+        <div class="foot-name">Let's talk.</div>
+        <div class="foot-loc">North York, Ontario, Canada</div>
+      </div>
+      <div class="foot-links">
+        <button type="button" id="emailBtnFoot" data-email="sukhnitsingh98@gmail.com" data-default="sukhnitsingh98@gmail.com" data-copied="Copied to clipboard &#10003;">sukhnitsingh98@gmail.com</button>
+        <a href="https://www.linkedin.com/in/sukhneek-singh/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sukhneeksingh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>Designed &amp; built by Sukhneek Singh</span>
+      <span>&copy; 2026</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    function copyEmail(btn) {
+      var email = btn.getAttribute('data-email');
+      var revert = function () {
+        btn.classList.remove('is-copied');
+        btn.textContent = btn.getAttribute('data-default');
+      };
+      var show = function () {
+        btn.classList.add('is-copied');
+        btn.textContent = btn.getAttribute('data-copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(revert, 2000);
+      };
+      var fallback = function () {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = email;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          show();
+        } catch (e) {
+          window.location.href = 'mailto:' + email;
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(show, fallback);
+      } else {
+        fallback();
+      }
+    }
+    ['emailBtnHero', 'emailBtnFoot'].forEach(function (id) {
+      var btn = document.getElementById(id);
+      if (btn) btn.addEventListener('click', function () { copyEmail(btn); });
+    });
+  })();
+
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+
+  // Scrollspy: highlight the nav link for the section in view
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[data-nav]'));
+    var sections = links.map(function (l) { return document.querySelector(l.getAttribute('href')); }).filter(Boolean);
+    if (!('IntersectionObserver' in window) || !sections.length) return;
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          links.forEach(function (l) { l.classList.remove('active'); });
+          var match = links[sections.indexOf(entry.target)];
+          if (match) match.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(function (s) { spy.observe(s); });
+  })();
+
+  // Count-up KPI numbers, once, when the hero row scrolls into view
+  (function () {
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var nums = document.querySelectorAll('.kpi-value[data-count]');
+    function render(el, value) {
+      var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      el.textContent = value.toFixed(decimals);
+    }
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      nums.forEach(function (el) { render(el, parseFloat(el.getAttribute('data-count'))); });
+      return;
+    }
+    function animate(el) {
+      var target = parseFloat(el.getAttribute('data-count'));
+      var duration = 900;
+      var start = null;
+      function step(ts) {
+        if (start === null) start = ts;
+        var progress = Math.min((ts - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        render(el, target * eased);
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    var kpiIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { animate(entry.target); kpiIo.unobserve(entry.target); }
+      });
+    }, { threshold: 0.6 });
+    nums.forEach(function (el) { kpiIo.observe(el); });
+  })();
+</script>
